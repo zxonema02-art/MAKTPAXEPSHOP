@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>MAKTPAXEPSHOP — SYSTEM</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b18;color:#f3efff;
+ font-family:Arial,sans-serif;padding-bottom:85px;
+}
+button{font:inherit;cursor:pointer}
+header{
+ height:65px;padding:0 18px;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#0e1022;border-bottom:1px solid #39305b;
+ position:sticky;top:0;z-index:5
+}
+.logo{font-weight:900;letter-spacing:2px;color:#c6a4ff}
+header button,.nav button{
+ background:none;border:0;color:#c7b5e9;font-size:20px
+}
+main{padding:18px;max-width:650px;margin:auto}
+.panel{
+ background:linear-gradient(145deg,#191632,#10172c);
+ border:1px solid #57427d;border-radius:18px;
+ padding:18px;margin-bottom:17px;
+ box-shadow:0 0 22px #713bd21a
+}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#ad8aff}
+h1{font-size:26px;margin:12px 0}
+h2{font-size:19px;margin:0 0 14px}
+p{color:#aaa6c6;line-height:1.5}
+.primary{
+ width:100%;padding:15px;border:1px solid #a47aff;
+ border-radius:12px;background:linear-gradient(90deg,#6531bb,#382477);
+ color:white;font-weight:bold
+}
+.categories{display:flex;gap:9px;overflow:auto;margin:16px 0}
+.chip{
+ flex-shrink:0;border:1px solid #514071;border-radius:30px;
+ background:#15142c;color:#c5b7e6;padding:11px 16px
+}
+.chip.active{background:#6637a8;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+ background:#17162e;border:1px solid #44345f;
+ padding:17px;border-radius:15px;text-align:left;color:white
+}
+.tile span{display:block;color:#a99acb;font-size:12px;margin-top:8px}
+input{
+ width:100%;padding:14px;border:1px solid #514071;
+ border-radius:12px;background:#111327;color:white;
+ margin:10px 0
+}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:10;
+ background:#15112b;border-top:1px solid #49356b;
+ display:flex;justify-content:space-around;padding:12px 4px;
+}
+.nav button{font-size:12px;display:flex;flex-direction:column;
+ align-items:center;gap:5px;color:#9588b3}
+.nav button.active{color:#bd91ff}
+.nav b{font-size:21px}
+.hidden{display:none!important}
+.stat{display:flex;justify-content:space-between;padding:12px 0;
+ border-bottom:1px solid #39304f}
+#intro{
+ position:fixed;inset:0;z-index:30;background:#050713;
+ display:flex;align-items:center;justify-content:center;
+ padding:25px;text-align:center;
+}
+.system{
+ width:100%;max-width:430px;border:1px solid #9565db;
+ padding:27px 20px;border-radius:17px;
+ background:linear-gradient(145deg,#17132f,#10172c);
+ box-shadow:0 0 35px #8244d866;
+ animation:appear 1s ease
+}
+@keyframes appear{
+ from{opacity:0;transform:scale(.88)}
+ to{opacity:1;transform:scale(1)}
+}
+.glow{color:#c6a1ff;text-shadow:0 0 15px #a66aff}
+.wheel{
+ width:210px;height:210px;border-radius:50%;
+ margin:20px auto;border:7px solid #a77aff;
+ background:conic-gradient(#713dbd 0 25%,#172d59 25% 50%,
+ #a04bca 50% 75%,#30205f 75%);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 30px #874bdb66;
+}
+.wheel span{background:#0b1021;padding:20px;border-radius:50%}
+footer{text-align:center;color:#625c7e;font-size:10px;padding:20px}
+</style>
+</head>
+<body>
+
+<div id="intro">
+ <div class="system">
+  <div class="eyebrow">UNKNOWN SYSTEM · INITIALIZATION</div>
+  <h1 class="glow">SYSTEM ONLINE</h1>
+  <p>Добро пожаловать, Охотник.</p>
+  <p>Вы получили доступ к MAKTPAXEPSHOP.</p>
+  <button class="primary" onclick="start()">ПРОБУЖДЕНИЕ</button>
+ </div>
+</div>
+
+<header>
+ <div class="logo">MAKTPAXEPSHOP</div>
+ <button onclick="page('profile')">◉</button>
+</header>
+
+<main>
+<section id="home">
+ <div class="panel">
+  <div class="eyebrow">[ SYSTEM MESSAGE ]</div>
+  <h1>Добро пожаловать, Охотник.</h1>
+  <p>Система активирована. Исследуйте доступные разделы.</p>
+  <button class="primary" onclick="page('catalog')">ОТКРЫТЬ КАТАЛОГ ↗</button>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">HUNTER STATUS</div>
+  <h2>Уровень 1 · Ранг E</h2>
+  <p>Опыт: <span id="xp">0</span> / 500 XP</p>
+  <div style="height:7px;background:#30294a;border-radius:10px">
+   <div id="bar" style="height:7px;width:0;background:#a879ff;border-radius:10px"></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">DAILY QUEST</div>
+  <h2>Секретное событие</h2>
+  <p>Проверьте доступные награды системы.</p>
+  <button class="primary" onclick="page('quest')">ОТКРЫТЬ ЗАДАНИЕ</button>
+ </div>
+ <h2>РАЗДЕЛЫ</h2>
+ <div class="grid">
+  <button class="tile" onclick="page('catalog')">▦<br>Каталог<span>Все товары</span></button>
+  <button class="tile" onclick="page('search')">⌕<br>Поиск<span>Найти предмет</span></button>
+  <button class="tile" onclick="page('cart')">▢<br>Инвентарь<span>Корзина</span></button>
+  <button class="tile" onclick="page('profile')">♙<br>Профиль<span>Охотник</span></button>
+ </div>
+</section>
+
+<section id="catalog" class="hidden">
+ <div class="eyebrow">SYSTEM DATABASE</div>
+ <h1>Каталог</h1>
+ <input placeholder="Поиск товаров..." oninput="filter(this.value)">
+ <div class="categories">
+  <button class="chip active" onclick="category(this,'all')">Все</button>
+  <button class="chip" onclick="category(this,'accessories')">Аксессуары</button>
+  <button class="chip" onclick="category(this,'new')">Новинки</button>
+ </div>
+ <div id="products" class="grid">
+  <div class="tile" data-cat="accessories">
+   <div style="font-size:35px">◈</div>
+   <b>Предмет №001</b><span>Демонстрационная карточка</span>
+  </div>
+  <div class="tile" data-cat="new">
+   <div style="font-size:35px">✧</div>
+   <b>Предмет №002</b><span>Демонстрационная карточка</span>
+  </div>
+ </div>
+ <p>Демонстрационные позиции. Реальный каталог добавим позднее.</p>
+</section>
+
+<section id="search" class="hidden">
+ <div class="eyebrow">SEARCH SYSTEM</div>
+ <h1>Поиск</h1>
+ <input placeholder="Введите название предмета..."
+ oninput="searchItems(this.value)">
+ <div id="searchResults"></div>
+</section>
+
+<section id="cart" class="hidden">
+ <div class="eyebrow">INVENTORY</div>
+ <h1>Корзина</h1>
+ <div class="panel" id="cartContent">Ваш инвентарь пока пуст.</div>
+</section>
+
+<section id="profile" class="hidden">
+ <div class="eyebrow">HUNTER PROFILE</div>
+ <h1>Профиль охотника</h1>
+ <div class="panel">
+  <h2>Охотник</h2>
+  <p>Telegram-профиль будет подключён отдельно.</p>
+  <div class="stat"><span>ID</span><b>Не подключён</b></div>
+  <div class="stat"><span>Уровень</span><b>1</b></div>
+  <div class="stat"><span>Опыт</span><b id="profileXP">0 XP</b></div>
+  <div class="stat"><span>Ранг</span><b>E</b></div>
+ </div>
+ <div class="panel">
+  <h2>История заказов</h2>
+  <p>Пока нет заказов.</p>
+ </div>
+ <div class="panel">
+  <h2>Настройки</h2>
+  <label><input type="checkbox" checked> Уведомления</label>
+  <label><input type="checkbox"> Звуковые эффекты</label>
+ </div>
+</section>
+
+<section id="quest" class="hidden">
+ <div class="eyebrow">[ DAILY QUEST ]</div>
+ <h1>Секретная награда</h1>
+ <div class="panel">
+  <p>Демонстрационная рулетка скидок.</p>
+  <div class="wheel" id="wheel"><span>SPIN</span></div>
+  <h2 id="reward" style="text-align:center">Одна попытка</h2>
+  <button class="primary" id="spin" onclick="spin()">ПРИНЯТЬ ЗАДАНИЕ</button>
+  <p id="timer" style="text-align:center"></p>
+  <p style="font-size:11px">Демо-режим. Реальные награды и ограничения будут проверяться сервером.</p>
+ </div>
+</section>
+<footer>MAKTPAXEPSHOP · SYSTEM INTERFACE</footer>
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="page('home',this)"><b>⌂</b>Главная</button>
+ <button onclick="page('catalog',this)"><b>▦</b>Каталог</button>
+ <button onclick="page('cart',this)"><b>▢</b>Корзина</button>
+ <button onclick="page('profile',this)"><b>♙</b>Профиль</button>
+</nav>
+
+<script>
+let xp=0,selected='all';
+function start(){
+ document.getElementById('intro').classList.add('hidden');
+}
+function page(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else{
+  const map={home:0,catalog:1,cart:2,profile:3};
+  if(map[id]!==undefined)document.querySelectorAll('.nav button')[map[id]].classList.add('active');
+ }
+ window.scrollTo(0,0);
+}
+function category(btn,cat){
+ selected=cat;
+ document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ filter('');
+}
+function filter(value){
+ document.querySelectorAll('#products .tile').forEach(item=>{
+  let match=item.innerText.toLowerCase().includes(value.toLowerCase());
+  let cat=selected==='all'||item.dataset.cat===selected;
+  item.style.display=match&&cat?'block':'none';
+ });
+}
+function searchItems(value){
+ const items=[...document.querySelectorAll('#products .tile')];
+ document.getElementById('searchResults').innerHTML=
+ items.filter(i=>i.innerText.toLowerCase().includes(value.toLowerCase()))
+ .map(i=>'<div class="panel">'+i.innerText+'</div>').join('');
+}
+let spinning=false;
+function spin(){
+ if(spinning)return;
+ spinning=true;
+ const btn=document.getElementById('spin');
+ btn.disabled=true;
+ btn.innerText='СИСТЕМА ВЫПОЛНЯЕТ ЗАДАНИЕ...';
+ const wheel=document.getElementById('wheel');
+ let rotation=0;
+ const animation=setInterval(()=>{
+  rotation+=24;
+  wheel.style.transform='rotate('+rotation+'deg)';
+ },20);
+ setTimeout(()=>{
+  clearInterval(animation);
+  wheel.style.transform='rotate(720deg)';
+  document.getElementById('reward').innerText='Награда: '+[3,5,10,15,20][Math.floor(Math.random()*5)]+'% (демо)';
+  btn.innerText='ПОПЫТКА ИСПОЛЬЗОВАНА';
+  document.getElementById('timer').innerText='Демо: перезагрузите страницу для сброса.';
+  spinning=false;
+ },3000);
+}
+</script>
+</body>
+</html>
