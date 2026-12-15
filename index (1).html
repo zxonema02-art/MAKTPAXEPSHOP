@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>MAKTPAXEPSHOP</title>
+<meta name="claude:search" content="Мини-приложение магазина для Telegram-бота в стиле аниме Solo Leveling: каталог, поиск, корзина и профиль с рангами от E до S. Тёмный фон, зелёный и красный неон, окна «Системы».">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090a;--panel:#0b1411;--line:#17402e;--green:#19e68c;--red:#ff2e4a;--text:#d9f2e6;--dim:#6f9482;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#06090a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg) radial-gradient(ellipse at 50% -10%,#0f3a28 0,transparent 60%);color:var(--text);font:600 16px/1.3 Rajdhani,system-ui,sans-serif;min-height:100vh;padding-bottom:96px}
+h1,h2,.rank{font-family:Orbitron,Rajdhani,sans-serif;letter-spacing:.04em}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+header b{font:900 18px Orbitron,sans-serif;color:var(--green);text-shadow:0 0 12px #19e68c88}
+.lvl{font-size:13px;color:var(--dim)}
+.win{position:relative;margin:14px;padding:16px;background:linear-gradient(160deg,#0d1f18,var(--panel));border:1px solid var(--green);box-shadow:0 0 22px #19e68c22,inset 0 0 30px #19e68c0d;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.win .tag{font-size:12px;color:var(--green);margin-bottom:6px}
+.win h1{font-size:21px;line-height:1.25;margin-bottom:6px}
+.win p{color:var(--dim);margin-bottom:12px}
+.btn{display:block;width:100%;padding:11px;border:1px solid var(--green);background:#19e68c1a;color:var(--green);font:700 16px Rajdhani,sans-serif;letter-spacing:.06em;cursor:pointer}
+.btn:active{background:var(--green);color:#03110b}
+.btn.red{border-color:var(--red);color:var(--red);background:#ff2e4a14}
+.btn.red:active{background:var(--red);color:#fff}
+.btn:disabled{opacity:.35;border-color:var(--line);color:var(--dim)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 4px}
+.chip{flex:none;padding:7px 16px;border:1px solid var(--line);background:none;color:var(--dim);font:700 15px Rajdhani,sans-serif;border-radius:2px}
+.chip.on{border-color:var(--green);color:var(--green);box-shadow:0 0 10px #19e68c33}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,var(--c) 0,#05080a 75%)}
+.art i{font:900 54px Orbitron,sans-serif;font-style:normal;color:#ffffffd9;text-shadow:0 0 24px var(--c)}
+.off{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:13px;padding:1px 7px}
+.st{position:absolute;top:8px;right:8px;border:1px solid var(--green);color:var(--green);background:#06090acc;font-size:13px;padding:1px 7px}
+.st.no{border-color:var(--red);color:var(--red)}
+.info{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info small{color:var(--dim)}
+.price b{font-size:19px}.price s{color:var(--dim);margin-left:6px}
+.info .btn{margin-top:auto;padding:8px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;background:#080f0dee;border:1px solid var(--line);backdrop-filter:blur(8px)}
+nav button{flex:1;padding:10px 0 8px;background:none;border:0;color:var(--dim);font:700 13px Rajdhani,sans-serif;position:relative}
+nav button.on{color:var(--green);text-shadow:0 0 10px #19e68c}
+nav button.on::after{content:"";position:absolute;left:25%;right:25%;top:0;height:2px;background:var(--green);box-shadow:0 0 8px var(--green)}
+nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bd{position:absolute;top:2px;margin-left:8px;background:var(--red);color:#fff;font-size:11px;border-radius:9px;padding:0 5px}
+.sec{padding:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:28px;height:28px;background:none;border:1px solid var(--green);color:var(--green);font-size:18px}
+input{width:100%;padding:12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:600 16px Rajdhani,sans-serif;outline:0}
+input:focus,.btn:focus-visible,.chip:focus-visible,nav button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.empty{text-align:center;color:var(--dim);padding:40px 10px}
+.rank{font-size:44px;color:var(--red);text-shadow:0 0 18px #ff2e4a99}
+.bar{height:8px;background:#102019;border:1px solid var(--line);margin:8px 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--green),#9dffd0);box-shadow:0 0 10px var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{text-align:center;padding:10px 4px;border:1px solid var(--line);background:var(--panel)}
+.stats b{display:block;font:900 18px Orbitron,sans-serif;color:var(--green)}
+.stats span{font-size:13px;color:var(--dim)}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:9;padding:12px;background:#0b1411;border:1px solid var(--red);color:var(--text);box-shadow:0 0 18px #ff2e4a44;transform:translateY(-150%);transition:transform .25s}
+#toast.on{transform:none}#toast b{color:var(--red)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<header><b>MAKTPAXEPSHOP</b><span class="lvl" id="hl"></span></header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<script>
+// ====== ТОВАРЫ: редактируй этот список ======
+const P=[
+ {id:1,n:"Линейка «Тень»",g:"Хиты",p:800,o:900,s:3,t:5,c:"#0f7a4d",l:"Т"},
+ {id:2,n:"Монарх",g:"Хиты",p:800,o:900,s:5,t:7,c:"#8a1224",l:"М"},
+ {id:3,n:"Игрис",g:"Новинки",p:800,o:900,s:0,t:2,c:"#146b6b",l:"И"},
+ {id:4,n:"Бельмот",g:"Новинки",p:800,o:900,s:12,t:14,c:"#a3182f",l:"Б"},
+ {id:5,n:"Рыцарь крови",g:"Хиты",p:650,o:730,s:8,t:4,c:"#0c5a3a",l:"Р"},
+ {id:6,n:"Врата D-ранга",g:"Новинки",p:700,o:790,s:0,t:3,c:"#6e0f20",l:"Д"}
+];
+const RANKS=[["E",0],["D",2000],["C",5000],["B",10000],["A",20000],["S",40000]];
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand()}
+const user=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{first_name:"Охотник"};
+let tab="cat",cat="Все",q="",cart={},spent=0,orders=0;
+const $=s=>document.querySelector(s);
+const ic={cat:'<path d="M4 11l8-7 8 7v9H4z"/>',find:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',cart:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'};
+const names={cat:"Каталог",find:"Поиск",cart:"Корзина",me:"Профиль"};
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sum=()=>Object.entries(cart).reduce((a,[id,k])=>a+P.find(x=>x.id==id).p*k,0);
+function rank(){let r=RANKS[0],nx=null;RANKS.forEach((x,i)=>{if(spent>=x[1]){r=x;nx=RANKS[i+1]||null}});return{r,nx}}
+function toast(m){const t=$("#toast");t.innerHTML="<b>[СИСТЕМА]</b> "+m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
+function add(id){const p=P.find(x=>x.id==id);if((cart[id]||0)>=p.s)return toast("На складе больше нет.");cart[id]=(cart[id]||0)+1;toast("«"+p.n+"» добавлено в инвентарь.");render()}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(cart[id]>P.find(x=>x.id==id).s)cart[id]--;render()}
+function card(p){const no=!p.s;return `<div class="card"><div class="art" style="--c:${p.c}"><i>${p.l}</i><span class="off">-${Math.round((1-p.p/p.o)*100)}%</span><span class="st ${no?"no":""}">${no?"Нет":p.s+" шт."}</span></div><div class="info"><small>${p.t} вкусов</small><div>${p.n}</div><div class="price"><b>${p.p} сом</b><s>${p.o}</s></div><button class="btn" ${no?"disabled":""} onclick="add(${p.id})">${no?"Нет в наличии":"+ В корзину"}</button></div></div>`}
+function view(){
+ if(tab=="cat"){const gs=["Все",...new Set(P.map(x=>x.g))];
+  return `<div class="win"><div class="tag">[СИСТЕМА] Новый квест</div><h1>Собери заказ и получи опыт</h1><p>Доставка по городу. За каждый заказ растёт твой ранг.</p><button class="btn" onclick="go('cart')">Открыть инвентарь</button></div>
+  <div class="chips">${gs.map(g=>`<button class="chip ${g==cat?"on":""}" onclick="cat='${g}';render()">${g}</button>`).join("")}</div>
+  <div class="grid">${P.filter(x=>cat=="Все"||x.g==cat).map(card).join("")}</div>`}
+ if(tab=="find"){const r=P.filter(x=>x.n.toLowerCase().includes(q.toLowerCase()));
+  return `<div class="sec"><input id="qi" placeholder="Название товара" value="${q}" oninput="q=this.value;render(1)"></div><div class="grid">${r.map(card).join("")||'<div class="empty" style="grid-column:1/-1">Ничего не найдено. Попробуй другое название.</div>'}</div>`}
+ if(tab=="cart"){if(!count())return `<div class="empty">Инвентарь пуст.<br>Добавь товары из каталога.</div>`;
+  return `<div class="sec">${Object.entries(cart).map(([id,k])=>{const p=P.find(x=>x.id==id);return `<div class="row"><div>${p.n}<br><small style="color:var(--dim)">${p.p*k} сом</small></div><div class="qty"><button onclick="chg(${id},-1)">−</button><b>${k}</b><button onclick="chg(${id},1)">+</button></div></div>`}).join("")}
+  <div class="row"><span>Итого</span><b style="font-size:22px;color:var(--green)">${sum()} сом</b></div><button class="btn red" onclick="order()">Оформить заказ</button></div>`}
+ const {r,nx}=rank(),pc=nx?Math.min(100,(spent-r[1])/(nx[1]-r[1])*100):100;
+ return `<div class="sec"><div class="win"><div class="tag">[СИСТЕМА] Статус охотника</div><h2 style="font-size:20px">${user.first_name}</h2><div style="display:flex;align-items:center;gap:14px;margin-top:8px"><div class="rank">${r[0]}</div><div style="flex:1"><small style="color:var(--dim)">${nx?"До ранга "+nx[0]+": "+(nx[1]-spent)+" сом":"Максимальный ранг"}</small><div class="bar"><div style="width:${pc}%"></div></div></div></div></div>
+ <div class="stats"><div><b>${orders}</b><span>заказов</span></div><div><b>${spent}</b><span>потрачено, сом</span></div><div><b>${r[0]}</b><span>ранг</span></div></div>
+ <div class="win" style="margin:0"><div class="tag">История заказов</div>${orders?`Заказов: ${orders}`:'<span style="color:var(--dim)">Пока нет заказов. Первый квест ждёт.</span>'}</div></div>`}
+function order(){const total=sum(),data=JSON.stringify({items:cart,total});
+ if(tg&&tg.sendData){tg.sendData(data)}else{spent+=total;orders++;cart={};toast("Заказ принят. Опыт получен: +"+total+".");tab="me"}render()}
+function go(t){tab=t;window.scrollTo(0,0);render()}
+function render(keep){$("#v").innerHTML=view();
+ $("#nav").innerHTML=Object.keys(names).map(k=>`<button class="${k==tab?"on":""}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ic[k]}</svg>${names[k]}${k=="cart"&&count()?`<span class="bd">${count()}</span>`:""}</button>`).join("");
+ $("#hl").textContent="Ранг "+rank().r[0];
+ if(keep){const i=$("#qi");i.focus();i.setSelectionRange(q.length,q.length)}}
+render();
+</script>
+</body>
+</html>
